@@ -65,13 +65,20 @@
                     <td>{{ show.runtime }}</td>
                     <td>{{ show.rating }}</td>
                     <td>{{ show.genres }}</td>
-                    <td>{{ show.trailer }}</td>
+                    {% if show.trailer != 'None' %}
+                        <td><a href="{{ show.trailer }}" > Trailer </a></td>
+                    {% else %}
+                        <td>{{ show.trailer }}</td>
+                    {% endif %}
                 </tr>
             {% endfor %}
             </tbody>
         </table>
 
     </div>
+<footer>
+        Copyright, bla-bla
+</footer>
 </div>
 <div class="background">
     <div class="dark-blue-layer"></div>
@@ -79,30 +86,4 @@
 </div>
 </body>
 </html>
-
-
-
-
-
-
-
-{#{% extends 'design.html' %}#}
-{##}
-{#{% block title %}#}
-{#Most Rated Shows#}
-{#{% endblock %}#}
-{##}
-{#{% block content %}#}
-{##}
-{#<div class="card">#}
-{#    <table>#}
-{#{% for show in shows %}#}
-{#    <ul>#}
-{#        <li>{{ show }}</li>#}
-{#    </ul>#}
-{#{% endfor %}#}
-{##}
-{#    </table>#}
-{#</div>#}
-{#{% endblock %}#}
 

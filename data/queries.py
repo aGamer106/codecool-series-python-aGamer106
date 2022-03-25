@@ -7,7 +7,8 @@ def get_shows():
 
 def get_highest_rated_shows():
     return data_manager.execute_select(
-        'SELECT id, title, rating, year, runtime, trailer FROM shows ORDER BY rating DESC LIMIT 15;'
+        'SELECT id, title, CAST(ROUND(rating, 1) AS numeric) as rating, year, runtime, trailer '
+        'FROM shows ORDER BY rating DESC LIMIT 15;'
     )
 
 

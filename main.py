@@ -31,7 +31,9 @@ def get_show_id(show_id):
 
 
 def main():
-    app.run(debug=False)
+    app.run(
+        debug=False
+    )
 
 
 if __name__ == '__main__':
