@@ -1,10 +1,12 @@
-from flask import Flask, render_template, url_for
+from flask import Flask, render_template, url_for, request
 from data import queries
 import math
 from dotenv import load_dotenv
 
 load_dotenv()
 app = Flask('codecool_series')
+
+ROWS_PER_PAGE = 5
 
 
 @app.route('/')
@@ -20,7 +22,9 @@ def design():
 
 @app.route('/shows/most-rated')
 def most_rated_shows():
+    page = request.args.get('page', 1, type=int)
     shows = queries.get_highest_rated_shows()
+    # shows = queries.get_highest_rated_shows().paginate()
     return render_template('most_rated_shows.html', shows=shows)
 
 
