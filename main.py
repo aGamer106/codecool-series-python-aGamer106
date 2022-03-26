@@ -1,5 +1,6 @@
-from flask import Flask, render_template, url_for, request
+from flask import Flask, render_template, url_for, request, blueprints
 from data import queries
+from flask_paginate import Pagination, get_page_parameter
 import math
 from dotenv import load_dotenv
 
@@ -22,9 +23,8 @@ def design():
 
 @app.route('/shows/most-rated')
 def most_rated_shows():
-    page = request.args.get('page', 1, type=int)
+    # page = request.args.get('page', 1, type=int)
     shows = queries.get_highest_rated_shows()
-    # shows = queries.get_highest_rated_shows().paginate()
     return render_template('most_rated_shows.html', shows=shows)
 
 
@@ -36,7 +36,7 @@ def get_show_id(show_id):
 
 def main():
     app.run(
-        debug=False
+        debug=True
     )
 
 
