@@ -23,7 +23,7 @@ def design():
 
 @app.route('/shows/most-rated')
 def most_rated_shows():
-    # page = request.args.get('page', 1, type=int)
+    page = request.args.get('page', 1, type=int)
     shows = queries.get_highest_rated_shows()
     return render_template('most_rated_shows.html', shows=shows)
 
