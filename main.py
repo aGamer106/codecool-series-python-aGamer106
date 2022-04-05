@@ -45,6 +45,39 @@ def main():
 if __name__ == "__main__":
     main()
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # @app.route('/all-comedies')
 # def get_all_comedies():
 #     query = queries.get_all_comedies()
