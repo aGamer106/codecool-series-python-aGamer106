@@ -5,48 +5,44 @@ import math
 from dotenv import load_dotenv
 
 load_dotenv()
-app = Flask('codecool_series')
+app = Flask("codecool_series")
 
 ROWS_PER_PAGE = 5
 
 
-@app.route('/')
+@app.route("/")
 def index():
     shows = queries.get_shows()
-    return render_template('index.html', shows=shows)
+    return render_template("index.html", shows=shows)
 
 
-@app.route('/design')
+@app.route("/design")
 def design():
-    return render_template('design.html')
+    return render_template("design.html")
 
 
-@app.route('/shows/api/example/<page>')
+@app.route("/shows/api/example/<page>")
 def get_data_from_database(page):
-    return {
-        'data': queries.get_highest_rated_shows(page)
-    }
+    return {"data": queries.get_highest_rated_shows(page)}
 
 
-@app.route('/shows/most-rated', methods=['GET', 'POST'])
+@app.route("/shows/most-rated", methods=["GET", "POST"])
 def most_rated_shows():
     # page = request.args.get('page', 1, type=int)
-    return render_template('most_rated_shows.html')
+    return render_template("most_rated_shows.html")
 
 
-@app.route('/show/<id>')
+@app.route("/show/<id>")
 def get_show_id(show_id):
     shows = queries.get_shows_id(show_id)
-    return render_template('show.html', shows=show_id)
+    return render_template("show.html", shows=show_id)
 
 
 def main():
-    app.run(
-        debug=True
-    )
+    app.run(debug=True)
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
 
 # @app.route('/all-comedies')
@@ -67,5 +63,3 @@ if __name__ == '__main__':
 
 # clicking on films.title should display without refreshing
 # all films released that year
-
-

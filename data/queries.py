@@ -2,14 +2,12 @@ from data import data_manager
 
 
 def get_shows():
-    return data_manager.execute_select(
-        'SELECT id, title '
-        'FROM shows;'
-    )
+    return data_manager.execute_select("SELECT id, title " "FROM shows;")
 
 
 def get_highest_rated_shows(page):
-    return data_manager.execute_select("""
+    return data_manager.execute_select(
+        """
         SELECT string_agg(g.name, ', '  ORDER BY g.name) AS genres, shows.homepage, shows.id, title, 
         CAST(ROUND(rating, 1) AS numeric) as rating, year, runtime, trailer 
         FROM shows 
@@ -18,16 +16,18 @@ def get_highest_rated_shows(page):
         GROUP BY shows.id
         ORDER BY rating DESC 
         LIMIT 15
-        OFFSET 15 * %(page)s;""", {"page": int(page) - 1}
+        OFFSET 15 * %(page)s;""",
+        {"page": int(page) - 1},
     )
 
 
 def get_shows_id(show_id):
     return data_manager.execute_select(
-        'SELECT id, title '
-        'FROM shows '
-        'INNER JOIN show_genres sg on shows.id = sg.show_id '
-        'WHERE genre_id = show_id', {'id': show_id}
+        "SELECT id, title "
+        "FROM shows "
+        "INNER JOIN show_genres sg on shows.id = sg.show_id "
+        "WHERE genre_id = show_id",
+        {"id": show_id},
     )
 
 
