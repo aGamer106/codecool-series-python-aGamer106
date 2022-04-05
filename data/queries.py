@@ -29,12 +29,6 @@ def get_shows_id():
         INNER JOIN show_genres sg on shows.id = sg.show_id
         WHERE genre_id = show_id;
         """
-
-        # "SELECT id, title"
-        # "FROM shows "
-        # "INNER JOIN show_genres sg on shows.id = sg.show_id "
-        # "WHERE genre_id = show_id",
-        # {"id": show_id},
     )
 
 
@@ -51,31 +45,5 @@ def get_shows_id():
 #     )
 
 
-def get_actors_by_id(show_id):
-    return data_manager.execute_select(
-        """
-        SELECT show_id, actors.name AS actors
-        FROM shows 
-        INNER JOIN show_characters sc on shows.id = sc.show_id
-        INNER JOIN actors a on a.id = sc.actor_id
-        WHERE shows.id = {show_id}
-        GROUP BY actors.name, show_id
-        ORDER BY COUNT(show_id)
-        LIMIT 3;
-        """
-    )
 
-
-def get_seasons_by_id(show_id):
-    return data_manager.execute_select(
-        f'''SELECT shows.id AS show_id,
-        shows.title AS show_name,
-        seasons.*
-        FROM shows
-        INNER JOIN seasons ON seasons.show_id = shows.id
-        WHERE shows.id = {show_id}
-        GROUP BY 1, 2, 3
-        ORDER BY 2
-        '''
-    )
 
