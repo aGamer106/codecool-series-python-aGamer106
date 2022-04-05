@@ -1,59 +1,49 @@
-const table = document.getElementById('sortableTable');
-const headers = document.querySelectorAll('th');
+const table = document.getElementById("sortableTable");
+const headers = table.querySelectorAll("th");
 
-[].forEach.call(headers, function(header, index){
-    header.addEventListener('click', function (){
+const tableBody = table.querySelector("tbody");
+const rows = tableBody.querySelectorAll("tr");
+
+headers.forEach((header, index) => {
+    header.addEventListener("click", () => {
         sortColumn(index);
-    })
-})
-
-const tableBody = table.querySelector('tbody');
-const rows = table.querySelectorAll('tr');
-
-const sortColumn = function (index){
-    const newRows = Array.from(rows);
-    const direction = directions[index] || 'asc';
-    const multiplier = (direction === 'asc') ? 1 : -1;
-    newRows.sort(function(rowA, rowB){
-        const cellA = rowA.querySelectorAll('td')[index].innerHTML;
-        const cellB = rowB.querySelectorAll('td')[index].innerHTML;
-
-        const a = transform(index, cellA);
-        const b = transform(index, cellB);
-
-        switch (true){
-            case a > b:
-                return 1 * multiplier;
-            case a < b:
-                return -1 * multiplier;
-            case a === b:
-                return 0;
-        }
     });
-
-    [].forEach.call(rows, function (row){
-        tableBody.removeChild(row);
-    });
-    directions[index] = direction === 'asc' ? 'desc' : 'asc';
-    newRows.forEach(function (newRow){
-        tableBody.appendChild(newRow);
-    })
-
-}
-
-
-const transform = function (index, content){
-    const type = headers[index].getAttribute('datatype');
-    switch (type){
-        case 'number':
-            return parseFloat(content);
-        case 'string':
-        default:
-            return content;
-    }
-}
-
-
-const directions = Array.from(headers).map(function (header){
-    return '';
 });
+
+let currentDirection = "asc";
+const directions = ["asc", "desc"];
+
+const sortColumn = function (index) {
+    currentDirection = directions[(directions.indexOf(currentDirection) + 1) % 2];
+
+    [...rows]
+        .sort(function (rowA, rowB) {
+            const cellA = rowA.querySelector(`td:nth-of-type(${index + 1})`);
+            const cellB = rowB.querySelector(`td:nth-of-type(${index + 1})`);
+
+            if (currentDirection === "asc") {
+                return transform(index, cellA.innerText) >
+                    transform(index, cellB.innerText)
+                    ? 1
+                    : -1;
+            } else {
+                return transform(index, cellA.innerText) >
+                    transform(index, cellB.innerText)
+                    ? -1
+                    : 1;
+            }
+        })
+        .forEach((rows) => {
+            tableBody.appendChild(rows);
+        });
+};
+
+const transform = function (index, content) {
+                switch (headers[index].getAttribute("datatype")) {
+                    case "number":
+                        return parseFloat(content);
+                    case "string":
+                    default:
+                        return content;
+                }
+            };
