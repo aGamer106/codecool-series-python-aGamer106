@@ -30,3 +30,46 @@
     <!-- page specific styling -->
     <link rel="stylesheet" href="{{ url_for('static', filename='style/detailed-view.css') }}">
 </head>
+
+<body>
+
+<div id="body-wrapper">
+    <header class="clearfix">
+        <img id="header-logo" src="{{ url_for('static', filename='assets/codecool-logo.png') }}" alt="Codecool Logo">
+        <span id="header-title" class="title">
+                    Codecool Series Database
+                </span>
+        <div id="header-auth">
+            <button type="button" id="bt-register">Register</button>
+            <button type="button" id="bt-login">Login</button>
+        </div>
+    </header>
+</div>
+
+<div class="card detailed-view">
+    <p>Show details:</p>
+</div>
+
+<div class="card">
+    <table>
+        <thead align="center">
+            <tr>
+                <th>Title</th>
+                <th>Average Runtime Length</th>
+                <th>Rating</th>
+                <th>Genres</th>
+                <th>Overview</th>
+                <th>T3 Actors</th>
+                <th>Trailer</th>
+            </tr>
+        </thead>
+        <tbody>
+
+        </tbody>
+    </table>
+</div>
+
+
+</body>
+
+</html>
