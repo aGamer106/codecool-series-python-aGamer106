@@ -21,15 +21,20 @@ def get_highest_rated_shows(page):
     )
 
 
-def get_shows_id():
+def get_shows_id(show_id):
     return data_manager.execute_select(
         """
-        SELECT id, title
-        FROM shows
-        INNER JOIN show_genres sg on shows.id = sg.show_id
-        WHERE genre_id = show_id;
-        """
+        SELECT DISTINCT s.title, s.year, s.overview, s.trailer, CAST(ROUND(s.rating, 1) AS numeric) as rating, 
+        ARRAY_AGG(g.name) as genres
+        FROM shows s
+        LEFT JOIN show_genres sg on s.id = sg.show_id
+        LEFT JOIN genres g on sg.genre_id = g.id
+        WHERE s.id = %(show_id)s
+        GROUP BY s.overview, s.year, s.title, s.trailer, s.rating; 
+        """, {"show_id": show_id}
     )
+
+
 
 
 # def get_all_comedies():

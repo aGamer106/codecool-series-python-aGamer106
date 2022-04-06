@@ -37,9 +37,12 @@
     <header class="clearfix">
         <img id="header-logo" src="{{ url_for('static', filename='assets/codecool-logo.png') }}" alt="Codecool Logo">
         <span id="header-title" class="title">
-                    Codecool Series Database
+            {% for show in show_details %}
+                {{ show.title }}
+            {% endfor %}
                 </span>
         <div id="header-auth">
+            <button type="button" id="bt-login"><a href="{{ url_for('index') }}">Home</a></button>
             <button type="button" id="bt-register">Register</button>
             <button type="button" id="bt-login">Login</button>
         </div>
@@ -47,26 +50,26 @@
 
 
 <div class="card detailed-view">
-    <p>Show details:</p>
+    <ol>
+        {% for show in show_details %}
+            <li>Title: {{ show.title }}</li>
+            <li>Year: {{ show.year }}</li>
+            <li>Overview: {{ show.overview }}</li>
+            <li>Rating: {{ show.rating }}</li>
+            <li>Genres: {{ show.genres }}</li>
+            {% if show.trailer == None %}
+                <li>No Trailer</li>
+            {% else %}
+                <li><a href="{{ show.trailer }}">Trailer</a></li>
+            {% endif %}
+        {% endfor %}
+    </ol>
 </div>
 
-<div class="card detailed-view">
-    <table>
-        <thead align="center">
-            <tr>
-                <th>Title</th>
-                <th>Average Runtime Length</th>
-                <th>Rating</th>
-                <th>Genres</th>
-                <th>Overview</th>
-                <th>T3 Actors</th>
-                <th>Trailer</th>
-            </tr>
-        </thead>
-        <tbody>
 
-        </tbody>
-    </table>
+
+
+
 <footer>
     Copyright, bla-bla
 </footer>
@@ -75,7 +78,7 @@
     <div class="dark-blue-layer"></div>
     <div class="light-blue-layer"></div>
 </div>
-</div>
+
 </body>
 
 </html>

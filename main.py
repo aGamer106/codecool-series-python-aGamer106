@@ -34,15 +34,13 @@ def most_rated_shows():
 
 @app.route("/show/<id>")
 def get_show_id(id):
-    actors = queries.get_actors_by_id(id)
-    seasons = queries.get_seasons_by_id(id)
-    details = queries.get_show_details(id)
-    genres = queries.get_genre_by_id(id)
+    # actors = queries.get_actors_by_id(show_id)
+    # seasons = queries.get_seasons_by_id(show_id)
+    # details = queries.get_show_details(show_id)
+    # genres = queries.get_genre_by_id(show_id)
+    show_details = queries.get_shows_id(id)
     return render_template('show.html',
-                           actors=actors,
-                           seasons=seasons,
-                           details=details,
-                           genres=genres)
+                           show_details=show_details)
 
 
 def main():
