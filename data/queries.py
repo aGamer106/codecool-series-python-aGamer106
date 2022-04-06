@@ -35,6 +35,17 @@ def get_shows_id(show_id):
     )
 
 
+def get_seasons(season_id):
+    return data_manager.execute_select(
+        """
+        SELECT s.title, s.overview
+        FROM shows s
+        INNER JOIN seasons s2 on s.id = s2.show_id
+        INNER JOIN episodes e on s2.id = e.season_id
+        WHERE s.id = %(season_id)s
+        GROUP BY s.title, s.overview;
+        """, {"season_id": season_id}
+    )
 
 
 # def get_all_comedies():

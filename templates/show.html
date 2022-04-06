@@ -66,7 +66,28 @@
     </ol>
 </div>
 
+<div class="card">
 
+    <table class="table">
+        <thead>
+        <tr>
+            <th>Title</th>
+            <th>Overview</th>
+        </tr>
+        </thead>
+        <tbody>
+        {% for season in show_seasons %}
+            <tr>
+                <td>{{ season.title }}</td>
+                <td>{{ season.overview }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+
+
+</div>
 
 
 

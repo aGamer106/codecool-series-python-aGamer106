@@ -39,8 +39,10 @@ def get_show_id(id):
     # details = queries.get_show_details(show_id)
     # genres = queries.get_genre_by_id(show_id)
     show_details = queries.get_shows_id(id)
+    show_seasons = queries.get_seasons(id)
     return render_template('show.html',
-                           show_details=show_details)
+                           show_details=show_details,
+                           show_seasons=show_seasons)
 
 
 def main():
