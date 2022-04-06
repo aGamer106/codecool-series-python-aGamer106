@@ -45,6 +45,13 @@ def get_show_id(id):
                            show_seasons=show_seasons)
 
 
+@app.route("/actors")
+def get_all_actors():
+    actors = queries.get_actors()
+    return render_template('actors.html',
+                           actors=actors)
+
+
 def main():
     app.run(debug=True)
 
