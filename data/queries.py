@@ -51,12 +51,26 @@ def get_seasons(season_id):
 def get_actors():
     return data_manager.execute_select(
         """
-        SELECT a.name, a.birthday
+        SELECT a.name, a.birthday, a.id
         FROM actors a 
         ORDER BY a.birthday
         LIMIT 100;
         """
     )
+
+
+def get_actors_details(actor_id):
+    return data_manager.execute_select(
+        """
+        SELECT s.title
+        FROM shows s
+        LEFT JOIN show_characters sc on s.id = sc.show_id
+        LEFT JOIN actors a ON sc.actor_id = a.id
+        WHERE sc.actor_id = %(actor_id)s
+        GROUP BY s.title
+        """, {"actor_id": actor_id }
+    )
+
 
 
 # def get_all_comedies():
@@ -70,7 +84,5 @@ def get_actors():
 #     return data_manager.execute_select(
 #         "SELECT s.title FROM shows s WHERE EXTRACT(year FROM year) = %(year)s", {"year": year}
 #     )
-
-
 
 

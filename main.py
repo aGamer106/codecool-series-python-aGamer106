@@ -28,16 +28,11 @@ def get_data_from_database(page):
 
 @app.route("/shows/most-rated", methods=["GET", "POST"])
 def most_rated_shows():
-    # page = request.args.get('page', 1, type=int)
     return render_template("most_rated_shows.html")
 
 
 @app.route("/show/<id>")
 def get_show_id(id):
-    # actors = queries.get_actors_by_id(show_id)
-    # seasons = queries.get_seasons_by_id(show_id)
-    # details = queries.get_show_details(show_id)
-    # genres = queries.get_genre_by_id(show_id)
     show_details = queries.get_shows_id(id)
     show_seasons = queries.get_seasons(id)
     return render_template('show.html',
@@ -45,15 +40,24 @@ def get_show_id(id):
                            show_seasons=show_seasons)
 
 
-@app.route("/actors")
-def get_all_actors():
+@app.route("/actors/")
+def display_actors():
     actors = queries.get_actors()
+    # actor_details = queries.get_actor_details(actor_id)
     return render_template('actors.html',
                            actors=actors)
 
 
+@app.route("/actors/<actor_id>")
+def get_actors_by_id(actor_id):
+    actor_details = queries.get_actors_details(actor_id)
+    return jsonify(actor_details)
+
+
 def main():
-    app.run(debug=True)
+    app.run(
+        debug=True
+        )
 
 
 if __name__ == "__main__":

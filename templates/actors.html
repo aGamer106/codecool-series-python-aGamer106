@@ -45,7 +45,7 @@
     <div class="card">
     <ol>
     {% for actor in actors %}
-        <li>{{ actor.name }} {{ actor.birthday }}</li>
+        <li><a href="{{ '/actors/' + (actor['id'] | string) }}">{{ actor.name }}</a>,  {{ actor.birthday }}</li>
     {% endfor %}
     </ol>
     </div>
@@ -53,8 +53,8 @@
 </div>
 
 <footer>
-        Copyright, bla-bla
-    </footer>
+    Copyright, bla-bla
+</footer>
 
 <div class="background">
     <div class="dark-blue-layer"></div>
