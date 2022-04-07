@@ -72,6 +72,40 @@ def get_actors_details(actor_id):
     )
 
 
+def get_comedies():
+    return data_manager.execute_select(
+        """
+        SELECT s.title, s.id
+        FROM shows s
+        INNER JOIN show_genres sg on s.id = sg.show_id
+        INNER JOIN genres g on g.id = sg.genre_id
+        WHERE g.name ILIKE 'comedy' AND EXTRACT(year FROM s.year)  < 1980;
+        """
+
+    )
+
+
+def get_actors_from_shows(id):
+    return data_manager.execute_select(
+        """
+        SELECT a.name
+        FROM actors a
+        INNER JOIN show_characters sc on a.id = sc.actor_id
+        WHERE sc.show_id = %(id)s;   
+        """, {"id": id}
+    )
+
+
+
+
+
+
+
+
+
+
+
+
 
 # def get_all_comedies():
 #     return data_manager.execute_select(

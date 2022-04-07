@@ -54,6 +54,19 @@ def get_actors_by_id(actor_id):
     return jsonify(actor_details)
 
 
+@app.route("/comedies-from-year")
+def get_all_comedies():
+    comedies = queries.get_comedies()
+    return render_template("pa.html",
+                           comedies=comedies)
+
+
+@app.route("/comedies-from-year/<id>")
+def get_actors(id):
+    actors = queries.get_actors_from_shows(id)
+    return jsonify(actors)
+
+
 def main():
     app.run(
         debug=True
@@ -64,6 +77,8 @@ if __name__ == "__main__":
     main()
 
 
+# Create a page that displays all comedies released before 1980;
+# clicking on a comedy's title will display all actors who starred in it, without refreshing the page.
 
 
 
